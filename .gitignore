@@ -43,3 +43,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Llaves de seguridad
+.env
+*.env
+
+# Archivos de configuración sensibles
+ios/Flutter/Generated.xcconfig
+android/key.properties
