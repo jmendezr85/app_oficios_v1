@@ -1,53 +1,60 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.build/
-.buildlog/
-.history
-.svn/
-.swiftpm/
-migrate_working_dir/
+# 🔐 SEGURIDAD Y LLAVES (¡Lo más importante!)
+# No subir estos archivos nunca para proteger la base de datos y firmas de la app
+.env
+*.env
+android/key.properties
+android/app/key.properties
+ios/Flutter/Generated.xcconfig
+local.properties
 
-# IntelliJ related
-*.iml
-*.ipr
-*.iws
-.idea/
-
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
-
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
+# 🐦 FLUTTER / DART
+# Archivos generados por el framework y dependencias
 .dart_tool/
+.flutter-plugins
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
 /build/
 /coverage/
+**/doc/api/
+.packages
 
-# Symbolication related
-app.*.symbols
-
-# Obfuscation related
-app.*.map.json
-
-# Android Studio will place build artifacts here
+# 🤖 ANDROID
+# Artefactos de compilación de Android
 /android/app/debug
 /android/app/profile
 /android/app/release
+*.keystore
+*.jks
 
-# Llaves de seguridad
-.env
-*.env
+# 🍎 IOS
+# Archivos específicos de Xcode y CocoaPods
+**/ios/Flutter/.last_build_id
+ios/Pods/
+ios/.symlinks/
+*.moved-aside
+DerivedData/
+.pnp/
 
-# Archivos de configuración sensibles
-ios/Flutter/Generated.xcconfig
-android/key.properties
+# 💻 IDEs (VS Code, IntelliJ, Android Studio)
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.history
+
+# 📁 OTROS / SISTEMA
+# Basura del sistema operativo y logs
+.DS_Store
+*.class
+*.log
+*.pyc
+*.swp
+.build/
+.buildlog/
+.svn/
+
+# 🧩 SÍMBOLOS Y OFUSCACIÓN
+app.*.symbols
+app.*.map.json
