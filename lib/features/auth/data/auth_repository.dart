@@ -1,6 +1,8 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:app_oficios/features/auth/data/models/profile_model.dart';
+import 'dart:io';
+import 'package:flutter/foundation.dart'; // <--- Añade esto
 
 // Provider para que el resto de la app acceda al repositorio
 final authRepositoryProvider = Provider((ref) => AuthRepository());
@@ -40,25 +42,17 @@ class AuthRepository {
 
   /// OBTIENE LOS DATOS DEL PERFIL DESDE LA TABLA 'profiles'
   /// Este es el método que usa tu nueva ProfileScreen
+// Busca esta parte en tu auth_repository.dart
   Future<ProfileModel?> getMyProfile() async {
     final user = _supabase.auth.currentUser;
-
-    if (user == null) {
-      return null;
-    }
+    if (user == null) return null;
 
     try {
       final data =
           await _supabase.from('profiles').select().eq('id', user.id).single();
-
       return ProfileModel.fromJson(data);
     } catch (e) {
-      // Si hay un error (ej. no encuentra el perfil), devolvemos un modelo básico con el email
-      return ProfileModel(
-        id: user.id,
-        fullName: user.userMetadata?['full_name'] ?? 'Usuario',
-        role: user.userMetadata?['user_type'] ?? 'client',
-      );
+      return null;
     }
   }
 
@@ -91,4 +85,34 @@ class AuthRepository {
 
   /// Obtener el usuario actual si existe
   User? get currentUser => _supabase.auth.currentUser;
+
+  Future<String?> uploadAvatar(File imageFile) async {
+    try {
+      final userId = _supabase.auth.currentUser!.id;
+      final fileName = 'avatar_$userId.jpg';
+      final filePath = 'avatars/$fileName';
+
+      await _supabase.storage.from('avatars').upload(
+            filePath,
+            imageFile,
+            fileOptions: const FileOptions(upsert: true),
+          );
+
+      final String publicUrl =
+          _supabase.storage.from('avatars').getPublicUrl(filePath);
+
+      await _supabase
+          .from('profiles')
+          .update({'avatar_url': publicUrl}).eq('id', userId);
+
+      return publicUrl;
+    } catch (e) {
+      // ✅ SOLUCIÓN: Cambiamos 'print' por 'debugPrint'
+      debugPrint("Error al subir foto: $e");
+      return null;
+    }
+  }
 }
+
+final profileProvider =
+    FutureProvider((ref) => ref.watch(authRepositoryProvider).getMyProfile());

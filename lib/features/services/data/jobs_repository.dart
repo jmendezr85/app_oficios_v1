@@ -60,4 +60,21 @@ class JobsRepository {
         .order('created_at', ascending: false)
         .map((data) => data.map((json) => JobModel.fromJson(json)).toList());
   }
+  // En lib/features/services/data/jobs_repository.dart
+
+  Stream<List<JobModel>> getMyActiveLabors() {
+    final userId = _supabase.auth.currentUser?.id;
+
+    // Usamos el filtro directamente después del stream
+    return _supabase
+        .from('jobs')
+        .stream(primaryKey: ['id'])
+        .eq('professional_id', userId ?? '')
+        // Eliminamos el segundo .eq consecutivo si da problemas y lo filtramos en el map
+        .map((data) => data
+            .map((json) => JobModel.fromJson(json))
+            .where(
+                (job) => job.status == 'in_progress') // Filtro seguro de estado
+            .toList());
+  }
 }

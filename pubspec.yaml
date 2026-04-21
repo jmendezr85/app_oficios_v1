@@ -28,6 +28,8 @@ dependencies:
   url_launcher: ^6.3.2
   shimmer: ^3.0.0
 
+  image_picker: ^1.0.7
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
